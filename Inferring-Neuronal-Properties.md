@@ -15,14 +15,14 @@ The dynamics of the model are as the following:
 
 $$
 \begin{align}
-C_m \frac{dV}{dt} &= \bar{g}_{\text{Na}}m^3 h(E_{\text{Na}} - V) + \bar{g}_{\text{K}} n^4 (E_K - V) + \bar{g}_{\text{M}} (E_K - V) + g_L (E_L - V) + I(t) + \sigma \eta(t) \\
+C_m \frac{dV}{dt} &= \bar g_{\text{Na}}m^3 h(E_\text{Na} - V) + \bar g_\text{K} n^4 (E_\text{K} - V) + \bar g_\text{M} (E_\text{K} - V) + g_L (E_L - V) + I(t) + \sigma \eta(t) \\
 \frac{dq}{dt} &= \frac{q_\infty - q}{\tau_q (V)}, q \in \{m, h, n, p\}
 \end{align}
 $$
 
 ### Register Neural Properties to be Inferred
 
-The neural properties to be inferred in this application are: passive membrane properties ($C_m$, $g_L$), ion channels properties ($\bar{g}_{\text{Na}}$, $\bar{g}_{\text{K}}$, $\bar{g}_{\text{M}}$, $V_\text{T}$, $\tau_\max$), and noise factors ($\sigma$). Firstly, we need to manually set the lower and upper bound of these parameters in `generator/HodgkinHuxley.py`:
+The neural properties to be inferred in this application are: passive membrane properties ( $C_m$, $g_L$ ), ion channels properties ( $\bar g_\text{Na}$, $\bar g_\text{K}$, $\bar g_\text{M}$, $V_\text{T}$, $\tau_\max$ ), and noise factors ( $\sigma$ ). Firstly, we need to manually set the lower and upper bound of these parameters in `generator/HodgkinHuxley.py`:
 
 ```python
 prior_min = np.array([[0.5, 1e-4, 1e-4, 1e-4, 50,   -90,  1e-4, -100]])
