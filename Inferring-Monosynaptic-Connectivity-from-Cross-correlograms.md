@@ -2,11 +2,11 @@
 
 We use a MAT neuron network with 1000 neurons as the model hypothesis and simulate the network for 2h at the time step of 0.025 ms (Endo et al., 2021). The original code of the network model should be addressed to the correspondence of Endo et al. (2021). 
 
-Different from biophysical property inference, the simulation of the training data is independent from code of our inference framework. We put the sample training data used in our paper (Sheng et al., 2025) at the directory: XXX. The cross-correlograms (CCGs) are stored under the key 'dynamic_data' and the labels are stored under the key 'target_data' which are binary. The data are accessed via PyTorch dataloader `class SynDataset(Data.Dataset)` in `utils.py`.
+Different from biophysical property inference, the simulation of the training data is independent from code of our inference framework. We put the sample training data used in our paper (Sheng et al., 2025) at the directory: data/syn_data. The cross-correlograms (CCGs) are stored under the key 'dynamic_data' and the labels are stored under the key 'target_data' which are binary. The data are accessed via PyTorch dataloader `class SynDataset(Data.Dataset)` in `utils.py`.
 
 ## Register Experimental Data
 
-The experimental data used in (Sheng et al., 2025) are obtained from Buzsaki's lab (see [link](https://buzsakilab.nyumc.org/datasets/) for details). We selected and put the experimental CCRs at the directory: XXX. The `construct_exp(exp_test_data_path, batch_size)` function in `main.py` and the dataloader `:
+The experimental data used in (Sheng et al., 2025) are obtained from Buzsaki's lab (see [link](https://buzsakilab.nyumc.org/datasets/) for details). We selected and put the experimental CCRs at the directory: data/exp_data. The `construct_exp(exp_test_data_path, batch_size)` function in `main.py` and the dataloader `:
 ` will get access to the data. You can put your own experimental data here using the same format.
 
 ## Run!
