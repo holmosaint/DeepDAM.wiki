@@ -14,7 +14,7 @@ The experimental data used in (Sheng et al., 2025) are obtained from Buzsaki's l
 So far, we've already prepared everything to use Domain Adaptive Neural Inference Framework to infer monosynaptic connectivity. Now, we need to register the neural simulator we've constructed in `main.py`. Simply run the command line:
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python main.py -t 100 -b 200 -seq 1 -e 100 -dir /you/save/path -lr 1e-4 -size 385020 -syn_data data/train_data.h5 -cnn_type resnet -cnn_config 18 -time_type lstm -out 1 -dynamic_key dynamic_data -target_key target_data -exp_test_data data/exp_data.h5 -subdata 1 -da 1 -da_factor 1e-3 -da_type CAN -da_n_kernel 5 -da_kernel_mul 2 -da_thre 1e-2 -da_eps 1e-6 -da_n_layer 1 -da_layer_offset 0 -st 1 -st_factor 1 -st_thre 1e-4
+CUDA_VISIBLE_DEVICES={cuda_id} python main.py -t 100 -b 800 -seq 1 -e 100 -dir /you/save/path -lr 1e-4 -size 385020 -syn_data ./data/syn_data/data/MAT_1000_T_0.1.h5 -cnn_type resnet -cnn_config 18 -time_type lstm -out 1 -fl 0 -dynamic_key dynamic_data -target_key target_data -exp_test_data ./data/exp_data/Hip_CA1_pos_9_neg_66_20220303_spon.h5 -subdata 1 -da 1 -da_factor {da_factor} -da_type CAN -da_n_kernel 5 -da_kernel_mul 2 -da_thre {da_thre} -da_eps 1e-6 -da_n_layer 1 -da_layer_offset 0 -st 1 -st_factor 1.0 -st_thre {st_thre} -start_idx 0 -method aug -min_thre 0.01 -seed 0
 ```
 
 You can view the intermediate results via tensorboard or in your `/you/save/path`.
